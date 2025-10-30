@@ -1,0 +1,48 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Saved Students</title>
+</head>
+<body>
+    <h2>Saved Students</h2>
+    {{ students|dictsort:"id" }}
+    {% for student in students %}
+        <p>{{ student.firstname }} {{ student.lastname }} | {{ student.email }} | {{ student.contact }}</p>
+    {% endfor %}
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saved Students</title>
+</head>
+<body>
+    <h2>Saved Students</h2>
+    <table border="1">
+        <tr>
+            <th>id</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Email</th>
+            <th>Contact</th>
+            
+            
+            
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{student.id}}</td> 
+            <td>{{ student.first_name }}</td>
+            <td>{{ student.last_name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.contact }}</td>
+             <td>
+                <a href="{% url 'update_student' student.id %}"><button>Update</button></a>
+                <a href="{% url 'delete_student' student.id %}"><button>Delete</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
